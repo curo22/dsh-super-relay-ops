@@ -1,0 +1,43 @@
+{
+  "name": "dsh-super-relay-ops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build / deploy / monitor pipeline for dsh-super-relay: environment preflight, safe profile manifest surgery (no BOM, no GBK mojibake), legacy plugin disposition, junction wiring, post-install self-check, metrics and rollback.",
+  "type": "module",
+  "main": "lib/deploy.mjs",
+  "exports": {
+    ".": "./lib/deploy.mjs",
+    "./manifest": "./lib/manifest.mjs",
+    "./env": "./lib/env.mjs",
+    "./monitor": "./lib/monitor.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-super-relay-ops": "bin/ops.mjs"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "test",
+    "README.md",
+    "RUNBOOK.md"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "preflight": "node bin/ops.mjs preflight",
+    "plan": "node bin/ops.mjs plan",
+    "deploy": "node bin/ops.mjs install",
+    "verify": "node bin/ops.mjs verify",
+    "monitor": "node bin/ops.mjs monitor",
+    "doctor": "node bin/ops.mjs doctor",
+    "rollback": "node bin/ops.mjs rollback --list",
+    "uninstall": "node bin/ops.mjs uninstall",
+    "test": "node --test test/",
+    "test:manifest": "node --test test/manifest.test.mjs",
+    "test:deploy": "node --test test/deploy.test.mjs",
+    "test:monitor": "node --test test/monitor.test.mjs"
+  },
+  "license": "MIT"
+}
