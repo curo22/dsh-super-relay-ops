@@ -34,7 +34,7 @@
     "doctor": "node bin/ops.mjs doctor",
     "rollback": "node bin/ops.mjs rollback --list",
     "uninstall": "node bin/ops.mjs uninstall",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\" \"test/*.test.js\"",
     "test:manifest": "node --test test/manifest.test.mjs",
     "test:deploy": "node --test test/deploy.test.mjs",
     "test:monitor": "node --test test/monitor.test.mjs"
